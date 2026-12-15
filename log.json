@@ -1,0 +1,106 @@
+[
+ {
+  "dump": "Gerlingen_00_start",
+  "url": "https://termine.crossing.de/319833962/Appointment/Index/1",
+  "title": "Terminvereinbarung"
+ },
+ {
+  "office": "Gerlingen",
+  "step": 1,
+  "spec": {
+   "css": "button.btn-number[data-type=plus][data-field=concern-129]"
+  },
+  "matches": 1
+ },
+ {
+  "dump": "Gerlingen_01_after",
+  "url": "https://termine.crossing.de/319833962/Appointment/Index/1",
+  "title": "Terminvereinbarung"
+ },
+ {
+  "office": "Gerlingen",
+  "step": 2,
+  "spec": {
+   "css": "a.btn-next"
+  },
+  "matches": 2
+ },
+ {
+  "dump": "Gerlingen_02_after",
+  "url": "https://termine.crossing.de/319833962/Appointment/SelectLocation",
+  "title": "Standort Wählen"
+ },
+ {
+  "office": "Gerlingen",
+  "step": 3,
+  "spec": {
+   "select": "#customerID"
+  },
+  "selected": "322"
+ },
+ {
+  "office": "Gerlingen",
+  "step": 4,
+  "spec": {
+   "css": "#submitButton"
+  },
+  "matches": 1
+ },
+ {
+  "dump": "Gerlingen_04_after",
+  "url": "https://termine.crossing.de/319833962/Appointment/SelectDateAndTime",
+  "title": "Terminvereinbarung"
+ },
+ {
+  "dump": "Besigheim_00_start",
+  "url": "https://termine.crossing.de/319833962/Appointment/Index/1",
+  "title": "Terminvereinbarung"
+ },
+ {
+  "office": "Besigheim",
+  "step": 1,
+  "spec": {
+   "css": "button.btn-number[data-type=plus][data-field=concern-129]"
+  },
+  "matches": 1
+ },
+ {
+  "dump": "Besigheim_01_after",
+  "url": "https://termine.crossing.de/319833962/Appointment/Index/1",
+  "title": "Terminvereinbarung"
+ },
+ {
+  "office": "Besigheim",
+  "step": 2,
+  "spec": {
+   "css": "a.btn-next"
+  },
+  "matches": 2
+ },
+ {
+  "dump": "Besigheim_02_after",
+  "url": "https://termine.crossing.de/319833962/Appointment/SelectLocation",
+  "title": "Standort Wählen"
+ },
+ {
+  "office": "Besigheim",
+  "step": 3,
+  "spec": {
+   "select": "#customerID"
+  },
+  "selected": "320"
+ },
+ {
+  "office": "Besigheim",
+  "step": 4,
+  "spec": {
+   "css": "#submitButton"
+  },
+  "matches": 1
+ },
+ {
+  "dump": "Besigheim_04_after",
+  "url": "https://termine.crossing.de/319833962/Appointment/SelectDateAndTime",
+  "title": "Terminvereinbarung"
+ }
+]

@@ -1,0 +1,540 @@
+[
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/319833962/Appointment/Index/1",
+  "status": 200,
+  "type": "document",
+  "post": "",
+  "ctype": "text/html; charset=utf-8",
+  "body_file": "Gerlingen_body_001.txt"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/bundles/modernizr?v=",
+  "status": 200,
+  "type": "script",
+  "post": "",
+  "ctype": "text/javascript"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/Content/css?v=1ylePMhV2aGqDjlgW8mGsVkDcjcOFyVnjmU-ia1OJpU1",
+  "status": 200,
+  "type": "stylesheet",
+  "post": "",
+  "ctype": "text/css; charset=utf-8"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/Projects/0319/style.css",
+  "status": 200,
+  "type": "stylesheet",
+  "post": "",
+  "ctype": "text/css"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/Projects/0319/top.jpg",
+  "status": 200,
+  "type": "image",
+  "post": "",
+  "ctype": "image/jpeg"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/bundles/jquery?v=G3OWH8W1R-JG2wTz2H4EqgXCehmA2oDbeWRMzSM18Xc1",
+  "status": 200,
+  "type": "script",
+  "post": "",
+  "ctype": "text/javascript; charset=utf-8"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/bundles/bootstrap?v=WLkd5lQBiigEa_vDQA1h9zTvL7c-0gllB68ZBYPJ7tw1",
+  "status": 200,
+  "type": "script",
+  "post": "",
+  "ctype": "text/javascript; charset=utf-8"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg",
+  "status": 200,
+  "type": "other",
+  "post": "",
+  "ctype": "image/svg+xml"
+ },
+ {
+  "console": "log",
+  "text": "buttons:  i.fn.init"
+ },
+ {
+  "console": "log",
+  "text": "buttons:  i.fn.init"
+ },
+ {
+  "console": "log",
+  "text": "buttons:  i.fn.init"
+ },
+ {
+  "console": "log",
+  "text": "buttons:  i.fn.init"
+ },
+ {
+  "console": "log",
+  "text": "buttons:  i.fn.init"
+ },
+ {
+  "console": "log",
+  "text": "buttons:  i.fn.init"
+ },
+ {
+  "console": "log",
+  "text": "buttons:  i.fn.init"
+ },
+ {
+  "console": "log",
+  "text": "buttons:  i.fn.init"
+ },
+ {
+  "console": "log",
+  "text": "buttons:  i.fn.init"
+ },
+ {
+  "console": "log",
+  "text": "buttons:  i.fn.init"
+ },
+ {
+  "console": "log",
+  "text": "buttons:  i.fn.init"
+ },
+ {
+  "console": "log",
+  "text": "buttons:  i.fn.init"
+ },
+ {
+  "console": "log",
+  "text": "buttons:  i.fn.init"
+ },
+ {
+  "console": "log",
+  "text": "buttons:  i.fn.init"
+ },
+ {
+  "console": "log",
+  "text": "buttons:  i.fn.init"
+ },
+ {
+  "console": "log",
+  "text": "buttons:  i.fn.init"
+ },
+ {
+  "console": "log",
+  "text": "buttons:  i.fn.init"
+ },
+ {
+  "console": "log",
+  "text": "buttons:  i.fn.init"
+ },
+ {
+  "console": "log",
+  "text": "buttons:  i.fn.init"
+ },
+ {
+  "method": "POST",
+  "url": "https://termine.crossing.de/319833962/Appointment/ChangeSelection",
+  "status": 200,
+  "type": "xhr",
+  "post": "concernID=129&count=1",
+  "ctype": "application/json; charset=utf-8",
+  "body_file": "Gerlingen_body_002.txt"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/Projects/0319/style.css",
+  "status": 200,
+  "type": "stylesheet",
+  "post": "",
+  "ctype": "text/css"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/Projects/0319/top.jpg",
+  "status": 200,
+  "type": "image",
+  "post": "",
+  "ctype": "image/jpeg"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/Content/css?v=1ylePMhV2aGqDjlgW8mGsVkDcjcOFyVnjmU-ia1OJpU1",
+  "status": 200,
+  "type": "stylesheet",
+  "post": "",
+  "ctype": "text/css; charset=utf-8"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/bundles/modernizr?v=",
+  "status": 200,
+  "type": "script",
+  "post": "",
+  "ctype": "text/javascript"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/bundles/jquery?v=G3OWH8W1R-JG2wTz2H4EqgXCehmA2oDbeWRMzSM18Xc1",
+  "status": 200,
+  "type": "script",
+  "post": "",
+  "ctype": "text/javascript; charset=utf-8"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/bundles/bootstrap?v=WLkd5lQBiigEa_vDQA1h9zTvL7c-0gllB68ZBYPJ7tw1",
+  "status": 200,
+  "type": "script",
+  "post": "",
+  "ctype": "text/javascript; charset=utf-8"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/319833962/Appointment/SelectLocation",
+  "status": 200,
+  "type": "document",
+  "post": "",
+  "ctype": "text/html; charset=utf-8",
+  "body_file": "Gerlingen_body_003.txt"
+ },
+ {
+  "url": "https://termine.crossing.de/319833962/Appointment/SelectLocation",
+  "error": "Error('Response.text: Response body is unavailable for redirect responses')"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/Projects/0319/style.css",
+  "status": 200,
+  "type": "stylesheet",
+  "post": "",
+  "ctype": "text/css"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/Projects/0319/top.jpg",
+  "status": 200,
+  "type": "image",
+  "post": "",
+  "ctype": "image/jpeg"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/Content/css?v=1ylePMhV2aGqDjlgW8mGsVkDcjcOFyVnjmU-ia1OJpU1",
+  "status": 200,
+  "type": "stylesheet",
+  "post": "",
+  "ctype": "text/css; charset=utf-8"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/bundles/modernizr?v=",
+  "status": 200,
+  "type": "script",
+  "post": "",
+  "ctype": "text/javascript"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/bundles/jquery?v=G3OWH8W1R-JG2wTz2H4EqgXCehmA2oDbeWRMzSM18Xc1",
+  "status": 200,
+  "type": "script",
+  "post": "",
+  "ctype": "text/javascript; charset=utf-8"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/319833962/Appointment/SelectDateAndTime",
+  "status": 200,
+  "type": "document",
+  "post": "",
+  "ctype": "text/html; charset=utf-8",
+  "body_file": "Gerlingen_body_005.txt"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/bundles/bootstrap?v=WLkd5lQBiigEa_vDQA1h9zTvL7c-0gllB68ZBYPJ7tw1",
+  "status": 200,
+  "type": "script",
+  "post": "",
+  "ctype": "text/javascript; charset=utf-8"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/bundles/cldr?v=G5gLgcaVftfAH0I7at4CsjoOkbTTeOdLccaOIObBHyI1",
+  "status": 200,
+  "type": "script",
+  "post": "",
+  "ctype": "text/javascript; charset=utf-8"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/content/devextreme?v=6YKRBVxAWGenyu9iTcLA658EiqIxjPJu73dboQhbEHY1",
+  "status": 200,
+  "type": "stylesheet",
+  "post": "",
+  "ctype": "text/css; charset=utf-8"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/Scripts/SelectDateAndTime.js",
+  "status": 200,
+  "type": "script",
+  "post": "",
+  "ctype": "application/javascript"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/bundles/jquery/globalize?v=rKUHs4pEDYTg1ohe3tSqHXsyyN5eipi-RziMDiXqh9w1",
+  "status": 200,
+  "type": "script",
+  "post": "",
+  "ctype": "text/javascript; charset=utf-8"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/bundles/devextreme?v=ZUmPB98Ri-cdMieXyLk4LKt4CUxrSeozXnhhFzdZafU1",
+  "status": 200,
+  "type": "script",
+  "post": "",
+  "ctype": "text/javascript; charset=utf-8"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/scripts/cldr/main/de/ca-gregorian.json",
+  "status": 200,
+  "type": "xhr",
+  "post": "",
+  "ctype": "application/json",
+  "body_file": "Gerlingen_body_006.txt"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/scripts/cldr/supplemental/likelySubtags.json",
+  "status": 200,
+  "type": "xhr",
+  "post": "",
+  "ctype": "application/json",
+  "body_file": "Gerlingen_body_008.txt"
+ },
+ {
+  "console": "log",
+  "text": "1795993200000"
+ },
+ {
+  "console": "log",
+  "text": "1796079600000"
+ },
+ {
+  "console": "log",
+  "text": "1796166000000"
+ },
+ {
+  "console": "log",
+  "text": "1796252400000"
+ },
+ {
+  "console": "log",
+  "text": "1796338800000"
+ },
+ {
+  "console": "log",
+  "text": "1796425200000"
+ },
+ {
+  "console": "log",
+  "text": "1796511600000"
+ },
+ {
+  "console": "log",
+  "text": "1796598000000"
+ },
+ {
+  "console": "log",
+  "text": "1796684400000"
+ },
+ {
+  "console": "log",
+  "text": "1796770800000"
+ },
+ {
+  "console": "log",
+  "text": "1796857200000"
+ },
+ {
+  "console": "log",
+  "text": "1796943600000"
+ },
+ {
+  "console": "log",
+  "text": "1797030000000"
+ },
+ {
+  "console": "log",
+  "text": "1797116400000"
+ },
+ {
+  "console": "log",
+  "text": "1797202800000"
+ },
+ {
+  "console": "log",
+  "text": "1797289200000"
+ },
+ {
+  "console": "log",
+  "text": "1797375600000"
+ },
+ {
+  "console": "log",
+  "text": "1797462000000"
+ },
+ {
+  "console": "log",
+  "text": "1797548400000"
+ },
+ {
+  "console": "log",
+  "text": "1797634800000"
+ },
+ {
+  "console": "log",
+  "text": "1797721200000"
+ },
+ {
+  "console": "log",
+  "text": "1797807600000"
+ },
+ {
+  "console": "log",
+  "text": "1797894000000"
+ },
+ {
+  "console": "log",
+  "text": "1797980400000"
+ },
+ {
+  "console": "log",
+  "text": "1798066800000"
+ },
+ {
+  "console": "log",
+  "text": "1798153200000"
+ },
+ {
+  "console": "log",
+  "text": "1798239600000"
+ },
+ {
+  "console": "log",
+  "text": "1798326000000"
+ },
+ {
+  "console": "log",
+  "text": "1798412400000"
+ },
+ {
+  "console": "log",
+  "text": "1798498800000"
+ },
+ {
+  "console": "log",
+  "text": "1798585200000"
+ },
+ {
+  "console": "log",
+  "text": "1798671600000"
+ },
+ {
+  "console": "log",
+  "text": "1798758000000"
+ },
+ {
+  "console": "log",
+  "text": "1798844400000"
+ },
+ {
+  "console": "log",
+  "text": "1798930800000"
+ },
+ {
+  "console": "log",
+  "text": "1799017200000"
+ },
+ {
+  "console": "log",
+  "text": "1799103600000"
+ },
+ {
+  "console": "log",
+  "text": "1799190000000"
+ },
+ {
+  "console": "log",
+  "text": "1799276400000"
+ },
+ {
+  "console": "log",
+  "text": "1799362800000"
+ },
+ {
+  "console": "log",
+  "text": "1799449200000"
+ },
+ {
+  "console": "log",
+  "text": "1799535600000"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/scripts/cldr/main/de/numbers.json",
+  "status": 200,
+  "type": "xhr",
+  "post": "",
+  "ctype": "application/json",
+  "body_file": "Gerlingen_body_007.txt"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/scripts/cldr/supplemental/timeData.json",
+  "status": 200,
+  "type": "xhr",
+  "post": "",
+  "ctype": "application/json",
+  "body_file": "Gerlingen_body_009.txt"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/scripts/cldr/supplemental/weekData.json",
+  "status": 200,
+  "type": "xhr",
+  "post": "",
+  "ctype": "application/json",
+  "body_file": "Gerlingen_body_010.txt"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/scripts/cldr/supplemental/numberingSystems.json",
+  "status": 200,
+  "type": "xhr",
+  "post": "",
+  "ctype": "application/json",
+  "body_file": "Gerlingen_body_011.txt"
+ },
+ {
+  "method": "GET",
+  "url": "https://termine.crossing.de/content/icons/dxicons.woff2",
+  "status": 200,
+  "type": "font",
+  "post": "",
+  "ctype": "application/font-woff2"
+ }
+]

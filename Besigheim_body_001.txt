@@ -1,0 +1,861 @@
+
+
+<!DOCTYPE html>
+<html lang="de-de">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terminvereinbarung</title>
+    <base href=/ />
+    <link rel="icon" type="image/vnd.microsoft.icon" href="/favicon.ico" />
+
+    <link href="/Content/css?v=1ylePMhV2aGqDjlgW8mGsVkDcjcOFyVnjmU-ia1OJpU1" rel="stylesheet"/>
+
+    <script src="/bundles/modernizr?v="></script>
+
+    <script src="/bundles/jquery?v=G3OWH8W1R-JG2wTz2H4EqgXCehmA2oDbeWRMzSM18Xc1"></script>
+
+    <script src="/bundles/bootstrap?v=WLkd5lQBiigEa_vDQA1h9zTvL7c-0gllB68ZBYPJ7tw1"></script>
+
+
+        <link rel="stylesheet" type="text/css" href="/Projects/0319/style.css" media="screen" />
+    
+</head>
+<body>
+        <style>
+            .kioskvisible {
+                display: none;
+            }
+
+            .kioskinvisible {
+            }
+        </style>
+                <header>
+            <div class="row mt-3 mx-0">
+    <div class="col-lg-12">
+		<div class="text-center">
+			<img src="/Projects/0319/top.jpg" class="img-fluid" />
+		</div>		
+        <h2 class="text-center mt-4">Terminvereinbarung für den Landkreis Ludwigsburg</h2>
+     </div>
+</div>
+
+
+        </header>
+    <div class="container-xl body-content">
+        <form action="#" class="hidden" id="__AntiForgeryForm" method="post"><input name="__RequestVerificationToken" type="hidden" value="IF-meA_mjr3CRnluOlYmmmDXSRSaab5J94fflpLFWUszfEo5fp3ZQr9Kj8laiSJtTPNLv4MoeRTXYOyLfSl1R85k3kXprHzSnQBM6H6zkF81" /></form>
+        
+
+
+<div class="row mt-3">
+    <div class="offset-xxl-2 col-xxl-8 offset-xl-0 col-xl-12 offset-lg-0 col-lg-12">
+
+
+
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb cros-breadcrumb">
+                    <li class="breadcrumb-item active" aria-current="page">Start</li>
+                    <li class="breadcrumb-item active" aria-current="page">Anliegen</li>
+        </ol>
+    <hr class="cros-hr" />
+    </nav>
+                    <p>Wählen Sie aus, für welche Anliegen Sie einen Termin vereinbaren wollen.</p>
+					<p class="ms-4">Wichtiger Hinweis zu den Zahlungsmöglichkeiten an unseren Standorten:</p>
+					<p class="ms-4">Bitte beachten Sie, dass in unseren Außenstellen in Besigheim, Gerlingen und Vaihingen ab 01.01.2027 keine Barzahlung möglich ist. Die Bezahlung der anfallenden Gebühren erfolgt dort ausschließlich per EC- oder Kreditkarte.</p>
+					<p class="ms-4">In unserer Hauptstelle in Ludwigsburg ist eine Barzahlung weiterhin möglich. Wir bitten Sie jedoch auch dort bevorzugt mit EC- oder Kreditkarte zu bezahlen.</p>
+
+
+        <div id="language-selector" class="mb-2">
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="float-end mb-1">
+                    <a class="btn btn-primary btn-sm cros-custom-btn cros-aras-blau" href="/319833962">Zur&#252;ck</a>
+                    <a class="btn btn-success cros-custom-btn btn-sm btn-next" href="/319833962/Appointment/SelectLocation">Standort ausw&#228;hlen</a>
+                </div>
+            </div>
+        </div>
+
+<form action="/319833962" class="form-horizontal" id="form-add-concern-items" method="post" role="form"><input name="__RequestVerificationToken" type="hidden" value="-OiOIS3sdGH_VEFI7LZXJCWJL2WkklB8vxr_KL2J-GyjxG5eOk-1EMDOJ1Dx0E_zY8XRhA1vJAwuZV2G-IG_UQNcaBhWAES4ffkDuO3Xg681" />            <div id="concern-selection">
+                <div id="category-view">
+
+
+
+            <label class="menuepunkt clearfix"><span>Kfz-Zulassung </span></label>
+                <div class="row concern-row d-flex align-items-center mx-0" data-concern-id="129">
+                    <div class="col-9 px-1 cros-padding">
+                        <span data-bs-toggle="tooltip" title="Dieser Termin ist zur Abgabe Ihrer Unterlagen. Die Bearbeitungsdauer kann je nach Personalstand bis zu 3 Werktage dauern. " data-bs-placement="top">Abgabe der Zulassungsunterlagen (auch Ummeldung)</span>
+                            <a class="infolink btn-sm cros-info-btn ms-2" href="https://www.landkreis-ludwigsburg.de/de/verkehr-sicherheit-ordnung/auto-kfz/kfz-zulassungsbehoerde/was-sie-mitbringen-muessen/" onclick="window.open(this.href); return false;" data-bs-custom-class="custom-tooltip" data-bs-toggle="tooltip" title="Hier klicken für weitere Informationen zu dem Anliegen" data-bs-placement="right">Info</a>
+                    </div>
+                    <div class="col-3 py-1 px-0">
+                        <div class="float-end">
+                            <div class="input-group cros-input-width mb-1 mx-0">
+                                <button type="button" class="btn btn-sm btn-number p-0 my-0 border-0 rounded-3 cros-button" data-type="minus" aria-label="Name" data-field="concern-129">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-minus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <input type="text" id="concern-129" name="concern-129" class="input-number border-0 py-0 my-0 cros-button-input" aria-label="Search" data-concern-id="129" value=0 min="0" max=1 readonly>
+                                <button type="button" class="btn btn-sm btn-number text-center form-control p-0 m-0 border-0 rounded-3 cros-button" data-type="plus" aria-label="Name" data-field="concern-129">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-plus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row concern-row d-flex align-items-center mx-0" data-concern-id="134">
+                    <div class="col-9 px-1 cros-padding">
+                        <span data-bs-toggle="tooltip" data-bs-placement="top">Abmeldung (ohne Zulassung) /Kurzzeitkennzeichen</span>
+                            <a class="infolink btn-sm cros-info-btn ms-2" href="https://www.landkreis-ludwigsburg.de/de/verkehr-sicherheit-ordnung/auto-kfz/kfz-zulassungsbehoerde/was-sie-mitbringen-muessen/" onclick="window.open(this.href); return false;" data-bs-custom-class="custom-tooltip" data-bs-toggle="tooltip" title="Hier klicken für weitere Informationen zu dem Anliegen" data-bs-placement="right">Info</a>
+                    </div>
+                    <div class="col-3 py-1 px-0">
+                        <div class="float-end">
+                            <div class="input-group cros-input-width mb-1 mx-0">
+                                <button type="button" class="btn btn-sm btn-number p-0 my-0 border-0 rounded-3 cros-button" data-type="minus" aria-label="Name" data-field="concern-134">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-minus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <input type="text" id="concern-134" name="concern-134" class="input-number border-0 py-0 my-0 cros-button-input" aria-label="Search" data-concern-id="134" value=0 min="0" max=1 readonly>
+                                <button type="button" class="btn btn-sm btn-number text-center form-control p-0 m-0 border-0 rounded-3 cros-button" data-type="plus" aria-label="Name" data-field="concern-134">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-plus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row concern-row d-flex align-items-center mx-0" data-concern-id="163">
+                    <div class="col-9 px-1 cros-padding">
+                        <span data-bs-toggle="tooltip" title="Ausfuhrkennzeichen" data-bs-placement="top">Ausfuhrkennzeichen</span>
+                            <a class="infolink btn-sm cros-info-btn ms-2" href="https://www.landkreis-ludwigsburg.de/de/verkehr-sicherheit-ordnung/auto-kfz/kfz-zulassungsbehoerde/was-sie-mitbringen-muessen/" onclick="window.open(this.href); return false;" data-bs-custom-class="custom-tooltip" data-bs-toggle="tooltip" title="Hier klicken für weitere Informationen zu dem Anliegen" data-bs-placement="right">Info</a>
+                    </div>
+                    <div class="col-3 py-1 px-0">
+                        <div class="float-end">
+                            <div class="input-group cros-input-width mb-1 mx-0">
+                                <button type="button" class="btn btn-sm btn-number p-0 my-0 border-0 rounded-3 cros-button" data-type="minus" aria-label="Name" data-field="concern-163">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-minus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <input type="text" id="concern-163" name="concern-163" class="input-number border-0 py-0 my-0 cros-button-input" aria-label="Search" data-concern-id="163" value=0 min="0" max=1 readonly>
+                                <button type="button" class="btn btn-sm btn-number text-center form-control p-0 m-0 border-0 rounded-3 cros-button" data-type="plus" aria-label="Name" data-field="concern-163">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-plus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row concern-row d-flex align-items-center mx-0" data-concern-id="135">
+                    <div class="col-9 px-1 cros-padding">
+                        <span data-bs-toggle="tooltip" data-bs-placement="top">Rote Kennzeichen 06er / 07er</span>
+                    </div>
+                    <div class="col-3 py-1 px-0">
+                        <div class="float-end">
+                            <div class="input-group cros-input-width mb-1 mx-0">
+                                <button type="button" class="btn btn-sm btn-number p-0 my-0 border-0 rounded-3 cros-button" data-type="minus" aria-label="Name" data-field="concern-135">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-minus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <input type="text" id="concern-135" name="concern-135" class="input-number border-0 py-0 my-0 cros-button-input" aria-label="Search" data-concern-id="135" value=0 min="0" max=1 readonly>
+                                <button type="button" class="btn btn-sm btn-number text-center form-control p-0 m-0 border-0 rounded-3 cros-button" data-type="plus" aria-label="Name" data-field="concern-135">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-plus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <label class="menuepunkt clearfix"><span>H&#228;ndler/Zulassungsdienste</span></label>
+                <div class="row concern-row d-flex align-items-center mx-0" data-concern-id="130">
+                    <div class="col-9 px-1 cros-padding">
+                        <span data-bs-toggle="tooltip" title="Dieser Termin ist zur Abgabe Ihrer Unterlagen. Die Bearbeitungsdauer kann je nach Personalstand bis zu 3 Werktage dauern. " data-bs-placement="top">Autohaus / Zulassungsdienst - Abgabe der Antr&#228;ge</span>
+                    </div>
+                    <div class="col-3 py-1 px-0">
+                        <div class="float-end">
+                            <div class="input-group cros-input-width mb-1 mx-0">
+                                <button type="button" class="btn btn-sm btn-number p-0 my-0 border-0 rounded-3 cros-button" data-type="minus" aria-label="Name" data-field="concern-130">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-minus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <input type="text" id="concern-130" name="concern-130" class="input-number border-0 py-0 my-0 cros-button-input" aria-label="Search" data-concern-id="130" value=0 min="0" max=1 readonly>
+                                <button type="button" class="btn btn-sm btn-number text-center form-control p-0 m-0 border-0 rounded-3 cros-button" data-type="plus" aria-label="Name" data-field="concern-130">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-plus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <label class="menuepunkt clearfix"><span>Fahrerlaubnis</span></label>
+                <div class="row concern-row d-flex align-items-center mx-0" data-concern-id="115">
+                    <div class="col-9 px-1 cros-padding">
+                        <span data-bs-toggle="tooltip" title="Wer in Deutschland mit einem Kraftfahrzeug auf &#246;ffentlichen Stra&#223;en fahren m&#246;chte, braucht eine Fahrerlaubnis." data-bs-placement="top">Antrag auf Erteilung einer Fahrerlaubnis</span>
+                            <a class="infolink btn-sm cros-info-btn ms-2" href="https://www.landkreis-ludwigsburg.de/de/verkehr-sicherheit-ordnung/auto-kfz/fahrerlaubnisbehoerde/ersterteilungerweiterung/" onclick="window.open(this.href); return false;" data-bs-custom-class="custom-tooltip" data-bs-toggle="tooltip" title="Hier klicken für weitere Informationen zu dem Anliegen" data-bs-placement="right">Info</a>
+                    </div>
+                    <div class="col-3 py-1 px-0">
+                        <div class="float-end">
+                            <div class="input-group cros-input-width mb-1 mx-0">
+                                <button type="button" class="btn btn-sm btn-number p-0 my-0 border-0 rounded-3 cros-button" data-type="minus" aria-label="Name" data-field="concern-115">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-minus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <input type="text" id="concern-115" name="concern-115" class="input-number border-0 py-0 my-0 cros-button-input" aria-label="Search" data-concern-id="115" value=0 min="0" max=1 readonly>
+                                <button type="button" class="btn btn-sm btn-number text-center form-control p-0 m-0 border-0 rounded-3 cros-button" data-type="plus" aria-label="Name" data-field="concern-115">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-plus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row concern-row d-flex align-items-center mx-0" data-concern-id="118">
+                    <div class="col-9 px-1 cros-padding">
+                        <span data-bs-toggle="tooltip" title="Bei Verlust des Kartenf&#252;hrerscheins" data-bs-placement="top">Antrag auf einen Ersatzf&#252;hrerschein</span>
+                            <a class="infolink btn-sm cros-info-btn ms-2" href="https://www.landkreis-ludwigsburg.de/de/verkehr-sicherheit-ordnung/auto-kfz/fahrerlaubnisbehoerde/ersatzfuehrerschein/" onclick="window.open(this.href); return false;" data-bs-custom-class="custom-tooltip" data-bs-toggle="tooltip" title="Hier klicken für weitere Informationen zu dem Anliegen" data-bs-placement="right">Info</a>
+                    </div>
+                    <div class="col-3 py-1 px-0">
+                        <div class="float-end">
+                            <div class="input-group cros-input-width mb-1 mx-0">
+                                <button type="button" class="btn btn-sm btn-number p-0 my-0 border-0 rounded-3 cros-button" data-type="minus" aria-label="Name" data-field="concern-118">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-minus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <input type="text" id="concern-118" name="concern-118" class="input-number border-0 py-0 my-0 cros-button-input" aria-label="Search" data-concern-id="118" value=0 min="0" max=1 readonly>
+                                <button type="button" class="btn btn-sm btn-number text-center form-control p-0 m-0 border-0 rounded-3 cros-button" data-type="plus" aria-label="Name" data-field="concern-118">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-plus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row concern-row d-flex align-items-center mx-0" data-concern-id="119">
+                    <div class="col-9 px-1 cros-padding">
+                        <span data-bs-toggle="tooltip" title="Sie wurden benachrichtigt, dass Ihr F&#252;hrerschein zur Abholung bereit liegt" data-bs-placement="top">Abholung F&#252;hrerschein</span>
+                    </div>
+                    <div class="col-3 py-1 px-0">
+                        <div class="float-end">
+                            <div class="input-group cros-input-width mb-1 mx-0">
+                                <button type="button" class="btn btn-sm btn-number p-0 my-0 border-0 rounded-3 cros-button" data-type="minus" aria-label="Name" data-field="concern-119">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-minus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <input type="text" id="concern-119" name="concern-119" class="input-number border-0 py-0 my-0 cros-button-input" aria-label="Search" data-concern-id="119" value=0 min="0" max=1 readonly>
+                                <button type="button" class="btn btn-sm btn-number text-center form-control p-0 m-0 border-0 rounded-3 cros-button" data-type="plus" aria-label="Name" data-field="concern-119">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-plus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row concern-row d-flex align-items-center mx-0" data-concern-id="121">
+                    <div class="col-9 px-1 cros-padding">
+                        <span data-bs-toggle="tooltip" title="" data-bs-placement="top">Antrag auf Erweiterung einer Fahrerlaubnisklasse </span>
+                            <a class="infolink btn-sm cros-info-btn ms-2" href="https://www.landkreis-ludwigsburg.de/de/verkehr-sicherheit-ordnung/auto-kfz/fahrerlaubnisbehoerde/ersterteilungerweiterung/" onclick="window.open(this.href); return false;" data-bs-custom-class="custom-tooltip" data-bs-toggle="tooltip" title="Hier klicken für weitere Informationen zu dem Anliegen" data-bs-placement="right">Info</a>
+                    </div>
+                    <div class="col-3 py-1 px-0">
+                        <div class="float-end">
+                            <div class="input-group cros-input-width mb-1 mx-0">
+                                <button type="button" class="btn btn-sm btn-number p-0 my-0 border-0 rounded-3 cros-button" data-type="minus" aria-label="Name" data-field="concern-121">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-minus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <input type="text" id="concern-121" name="concern-121" class="input-number border-0 py-0 my-0 cros-button-input" aria-label="Search" data-concern-id="121" value=0 min="0" max=1 readonly>
+                                <button type="button" class="btn btn-sm btn-number text-center form-control p-0 m-0 border-0 rounded-3 cros-button" data-type="plus" aria-label="Name" data-field="concern-121">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-plus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row concern-row d-flex align-items-center mx-0" data-concern-id="122">
+                    <div class="col-9 px-1 cros-padding">
+                        <span data-bs-toggle="tooltip" title="Der C-Klassen, der D-Klassen, Eintrag Schl&#252;sselzahl 95 (Berufskraftfahrerqualifikation)" data-bs-placement="top">Antrag auf Verl&#228;ngerung Ihrer Fahrerlaubnisklasse</span>
+                            <a class="infolink btn-sm cros-info-btn ms-2" href="https://www.landkreis-ludwigsburg.de/de/verkehr-sicherheit-ordnung/auto-kfz/fahrerlaubnisbehoerde/" onclick="window.open(this.href); return false;" data-bs-custom-class="custom-tooltip" data-bs-toggle="tooltip" title="Hier klicken für weitere Informationen zu dem Anliegen" data-bs-placement="right">Info</a>
+                    </div>
+                    <div class="col-3 py-1 px-0">
+                        <div class="float-end">
+                            <div class="input-group cros-input-width mb-1 mx-0">
+                                <button type="button" class="btn btn-sm btn-number p-0 my-0 border-0 rounded-3 cros-button" data-type="minus" aria-label="Name" data-field="concern-122">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-minus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <input type="text" id="concern-122" name="concern-122" class="input-number border-0 py-0 my-0 cros-button-input" aria-label="Search" data-concern-id="122" value=0 min="0" max=1 readonly>
+                                <button type="button" class="btn btn-sm btn-number text-center form-control p-0 m-0 border-0 rounded-3 cros-button" data-type="plus" aria-label="Name" data-field="concern-122">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-plus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row concern-row d-flex align-items-center mx-0" data-concern-id="123">
+                    <div class="col-9 px-1 cros-padding">
+                        <span data-bs-toggle="tooltip" title="Nutzung von zweir&#228;drigen Fahrzeugen, entsprechend der Klasse A1, mit der Fahrerlaubnisklasse B" data-bs-placement="top">Antrag auf Eintrag der Schl&#252;sselzahl B196</span>
+                            <a class="infolink btn-sm cros-info-btn ms-2" href="https://www.landkreis-ludwigsburg.de/de/verkehr-sicherheit-ordnung/auto-kfz/fahrerlaubnisbehoerde/informationen-zur-schluesselzahl-192/" onclick="window.open(this.href); return false;" data-bs-custom-class="custom-tooltip" data-bs-toggle="tooltip" title="Hier klicken für weitere Informationen zu dem Anliegen" data-bs-placement="right">Info</a>
+                    </div>
+                    <div class="col-3 py-1 px-0">
+                        <div class="float-end">
+                            <div class="input-group cros-input-width mb-1 mx-0">
+                                <button type="button" class="btn btn-sm btn-number p-0 my-0 border-0 rounded-3 cros-button" data-type="minus" aria-label="Name" data-field="concern-123">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-minus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <input type="text" id="concern-123" name="concern-123" class="input-number border-0 py-0 my-0 cros-button-input" aria-label="Search" data-concern-id="123" value=0 min="0" max=1 readonly>
+                                <button type="button" class="btn btn-sm btn-number text-center form-control p-0 m-0 border-0 rounded-3 cros-button" data-type="plus" aria-label="Name" data-field="concern-123">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-plus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row concern-row d-flex align-items-center mx-0" data-concern-id="124">
+                    <div class="col-9 px-1 cros-padding">
+                        <span data-bs-toggle="tooltip" title="Kraftfahrzeuge der Klasse B mit einem Anh&#228;nger f&#252;hren" data-bs-placement="top">Antrag auf Eintragung Schl&#252;sselzahl B96</span>
+                            <a class="infolink btn-sm cros-info-btn ms-2" href="https://www.landkreis-ludwigsburg.de/de/verkehr-sicherheit-ordnung/auto-kfz/fahrerlaubnisbehoerde/informationen-zur-schluesselzahl-96/" onclick="window.open(this.href); return false;" data-bs-custom-class="custom-tooltip" data-bs-toggle="tooltip" title="Hier klicken für weitere Informationen zu dem Anliegen" data-bs-placement="right">Info</a>
+                    </div>
+                    <div class="col-3 py-1 px-0">
+                        <div class="float-end">
+                            <div class="input-group cros-input-width mb-1 mx-0">
+                                <button type="button" class="btn btn-sm btn-number p-0 my-0 border-0 rounded-3 cros-button" data-type="minus" aria-label="Name" data-field="concern-124">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-minus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <input type="text" id="concern-124" name="concern-124" class="input-number border-0 py-0 my-0 cros-button-input" aria-label="Search" data-concern-id="124" value=0 min="0" max=1 readonly>
+                                <button type="button" class="btn btn-sm btn-number text-center form-control p-0 m-0 border-0 rounded-3 cros-button" data-type="plus" aria-label="Name" data-field="concern-124">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-plus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row concern-row d-flex align-items-center mx-0" data-concern-id="125">
+                    <div class="col-9 px-1 cros-padding">
+                        <span data-bs-toggle="tooltip" data-bs-placement="top">Antrag auf Begleites Fahren mit 17</span>
+                            <a class="infolink btn-sm cros-info-btn ms-2" href="https://www.landkreis-ludwigsburg.de/de/verkehr-sicherheit-ordnung/auto-kfz/fahrerlaubnisbehoerde/begleitetes-fahren-ab-17/" onclick="window.open(this.href); return false;" data-bs-custom-class="custom-tooltip" data-bs-toggle="tooltip" title="Hier klicken für weitere Informationen zu dem Anliegen" data-bs-placement="right">Info</a>
+                    </div>
+                    <div class="col-3 py-1 px-0">
+                        <div class="float-end">
+                            <div class="input-group cros-input-width mb-1 mx-0">
+                                <button type="button" class="btn btn-sm btn-number p-0 my-0 border-0 rounded-3 cros-button" data-type="minus" aria-label="Name" data-field="concern-125">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-minus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <input type="text" id="concern-125" name="concern-125" class="input-number border-0 py-0 my-0 cros-button-input" aria-label="Search" data-concern-id="125" value=0 min="0" max=1 readonly>
+                                <button type="button" class="btn btn-sm btn-number text-center form-control p-0 m-0 border-0 rounded-3 cros-button" data-type="plus" aria-label="Name" data-field="concern-125">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-plus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row concern-row d-flex align-items-center mx-0" data-concern-id="126">
+                    <div class="col-9 px-1 cros-padding">
+                        <span data-bs-toggle="tooltip" title="Nach vorangegangem Entzug Ihrer Fahrerlaubnis " data-bs-placement="top">Antrag auf Neuerteilung einer Fahrerlaubnis</span>
+                            <a class="infolink btn-sm cros-info-btn ms-2" href="https://www.landkreis-ludwigsburg.de/de/verkehr-sicherheit-ordnung/auto-kfz/fahrerlaubnisbehoerde/ersterteilungerweiterung/" onclick="window.open(this.href); return false;" data-bs-custom-class="custom-tooltip" data-bs-toggle="tooltip" title="Hier klicken für weitere Informationen zu dem Anliegen" data-bs-placement="right">Info</a>
+                    </div>
+                    <div class="col-3 py-1 px-0">
+                        <div class="float-end">
+                            <div class="input-group cros-input-width mb-1 mx-0">
+                                <button type="button" class="btn btn-sm btn-number p-0 my-0 border-0 rounded-3 cros-button" data-type="minus" aria-label="Name" data-field="concern-126">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-minus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <input type="text" id="concern-126" name="concern-126" class="input-number border-0 py-0 my-0 cros-button-input" aria-label="Search" data-concern-id="126" value=0 min="0" max=1 readonly>
+                                <button type="button" class="btn btn-sm btn-number text-center form-control p-0 m-0 border-0 rounded-3 cros-button" data-type="plus" aria-label="Name" data-field="concern-126">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-plus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row concern-row d-flex align-items-center mx-0" data-concern-id="164">
+                    <div class="col-9 px-1 cros-padding">
+                        <span data-bs-toggle="tooltip" title="Sie haben die M&#246;glichkeit Einsicht in Ihre Akte zu nehmen. F&#252;r Kopien wird eine Geb&#252;hr von 0,50 Cent pro Seite erhoben." data-bs-placement="top">Akteneinsicht</span>
+                    </div>
+                    <div class="col-3 py-1 px-0">
+                        <div class="float-end">
+                            <div class="input-group cros-input-width mb-1 mx-0">
+                                <button type="button" class="btn btn-sm btn-number p-0 my-0 border-0 rounded-3 cros-button" data-type="minus" aria-label="Name" data-field="concern-164">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-minus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <input type="text" id="concern-164" name="concern-164" class="input-number border-0 py-0 my-0 cros-button-input" aria-label="Search" data-concern-id="164" value=0 min="0" max=1 readonly>
+                                <button type="button" class="btn btn-sm btn-number text-center form-control p-0 m-0 border-0 rounded-3 cros-button" data-type="plus" aria-label="Name" data-field="concern-164">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-plus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row concern-row d-flex align-items-center mx-0" data-concern-id="165">
+                    <div class="col-9 px-1 cros-padding">
+                        <span data-bs-toggle="tooltip" title="Die Geb&#252;hr ist abh&#228;nig von Ihrem bisherigen Fahrerlaubnisdokuments" data-bs-placement="top">Umtausch des Fahrerlaubnisdokuments</span>
+                            <a class="infolink btn-sm cros-info-btn ms-2" href="https://www.landkreis-ludwigsburg.de/de/verkehr-sicherheit-ordnung/auto-kfz/fahrerlaubnisbehoerde/umtausch-des-fahrerlaubnisdokuments/" onclick="window.open(this.href); return false;" data-bs-custom-class="custom-tooltip" data-bs-toggle="tooltip" title="Hier klicken für weitere Informationen zu dem Anliegen" data-bs-placement="right">Info</a>
+                    </div>
+                    <div class="col-3 py-1 px-0">
+                        <div class="float-end">
+                            <div class="input-group cros-input-width mb-1 mx-0">
+                                <button type="button" class="btn btn-sm btn-number p-0 my-0 border-0 rounded-3 cros-button" data-type="minus" aria-label="Name" data-field="concern-165">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-minus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <input type="text" id="concern-165" name="concern-165" class="input-number border-0 py-0 my-0 cros-button-input" aria-label="Search" data-concern-id="165" value=0 min="0" max=1 readonly>
+                                <button type="button" class="btn btn-sm btn-number text-center form-control p-0 m-0 border-0 rounded-3 cros-button" data-type="plus" aria-label="Name" data-field="concern-165">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-plus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row concern-row d-flex align-items-center mx-0" data-concern-id="166">
+                    <div class="col-9 px-1 cros-padding">
+                        <span data-bs-toggle="tooltip" title="F&#252;r das F&#252;hren von Taxen, Mietwagen, Krankenkraftwagen oder Personenkraftwagen im Linienverkehr oder bei gewerbsm&#228;&#223;igen Ausflugsfahrten oder Ferienreisen ist zus&#228;tzlich zur regul&#228;ren Fahrerlaubnis eine Fahrerlaubnis zur Fahrgastbef&#246;rderung erforderlich. " data-bs-placement="top">Fahrgastbef&#246;rderung  / Verl&#228;ngerung</span>
+                            <a class="infolink btn-sm cros-info-btn ms-2" href="https://www.landkreis-ludwigsburg.de/de/verkehr-sicherheit-ordnung/auto-kfz/fahrerlaubnisbehoerde/fahrgastbefoerderung/" onclick="window.open(this.href); return false;" data-bs-custom-class="custom-tooltip" data-bs-toggle="tooltip" title="Hier klicken für weitere Informationen zu dem Anliegen" data-bs-placement="right">Info</a>
+                    </div>
+                    <div class="col-3 py-1 px-0">
+                        <div class="float-end">
+                            <div class="input-group cros-input-width mb-1 mx-0">
+                                <button type="button" class="btn btn-sm btn-number p-0 my-0 border-0 rounded-3 cros-button" data-type="minus" aria-label="Name" data-field="concern-166">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-minus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <input type="text" id="concern-166" name="concern-166" class="input-number border-0 py-0 my-0 cros-button-input" aria-label="Search" data-concern-id="166" value=0 min="0" max=1 readonly>
+                                <button type="button" class="btn btn-sm btn-number text-center form-control p-0 m-0 border-0 rounded-3 cros-button" data-type="plus" aria-label="Name" data-field="concern-166">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-plus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row concern-row d-flex align-items-center mx-0" data-concern-id="168">
+                    <div class="col-9 px-1 cros-padding">
+                        <span data-bs-toggle="tooltip" title="Karten FS vorhanden" data-bs-placement="top">Internationaler F&#252;hrerschein mit Karten-FS</span>
+                            <a class="infolink btn-sm cros-info-btn ms-2" href="https://www.landkreis-ludwigsburg.de/de/verkehr-sicherheit-ordnung/auto-kfz/fahrerlaubnisbehoerde/internationaler-fuehrerschein/" onclick="window.open(this.href); return false;" data-bs-custom-class="custom-tooltip" data-bs-toggle="tooltip" title="Hier klicken für weitere Informationen zu dem Anliegen" data-bs-placement="right">Info</a>
+                    </div>
+                    <div class="col-3 py-1 px-0">
+                        <div class="float-end">
+                            <div class="input-group cros-input-width mb-1 mx-0">
+                                <button type="button" class="btn btn-sm btn-number p-0 my-0 border-0 rounded-3 cros-button" data-type="minus" aria-label="Name" data-field="concern-168">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-minus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <input type="text" id="concern-168" name="concern-168" class="input-number border-0 py-0 my-0 cros-button-input" aria-label="Search" data-concern-id="168" value=0 min="0" max=1 readonly>
+                                <button type="button" class="btn btn-sm btn-number text-center form-control p-0 m-0 border-0 rounded-3 cros-button" data-type="plus" aria-label="Name" data-field="concern-168">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-plus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row concern-row d-flex align-items-center mx-0" data-concern-id="169">
+                    <div class="col-9 px-1 cros-padding">
+                        <span data-bs-toggle="tooltip" data-bs-placement="top">Internationaler FS und Umtausch F&#252;hrerschein</span>
+                            <a class="infolink btn-sm cros-info-btn ms-2" href="https://www.landkreis-ludwigsburg.de/de/verkehr-sicherheit-ordnung/auto-kfz/fahrerlaubnisbehoerde/internationaler-fuehrerschein/" onclick="window.open(this.href); return false;" data-bs-custom-class="custom-tooltip" data-bs-toggle="tooltip" title="Hier klicken für weitere Informationen zu dem Anliegen" data-bs-placement="right">Info</a>
+                    </div>
+                    <div class="col-3 py-1 px-0">
+                        <div class="float-end">
+                            <div class="input-group cros-input-width mb-1 mx-0">
+                                <button type="button" class="btn btn-sm btn-number p-0 my-0 border-0 rounded-3 cros-button" data-type="minus" aria-label="Name" data-field="concern-169">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-minus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <input type="text" id="concern-169" name="concern-169" class="input-number border-0 py-0 my-0 cros-button-input" aria-label="Search" data-concern-id="169" value=0 min="0" max=1 readonly>
+                                <button type="button" class="btn btn-sm btn-number text-center form-control p-0 m-0 border-0 rounded-3 cros-button" data-type="plus" aria-label="Name" data-field="concern-169">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-plus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row concern-row d-flex align-items-center mx-0" data-concern-id="178">
+                    <div class="col-9 px-1 cros-padding">
+                        <span data-bs-toggle="tooltip" data-bs-placement="top">Vorlage F&#252;hrerschein nach Aufforderung</span>
+                    </div>
+                    <div class="col-3 py-1 px-0">
+                        <div class="float-end">
+                            <div class="input-group cros-input-width mb-1 mx-0">
+                                <button type="button" class="btn btn-sm btn-number p-0 my-0 border-0 rounded-3 cros-button" data-type="minus" aria-label="Name" data-field="concern-178">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-minus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <input type="text" id="concern-178" name="concern-178" class="input-number border-0 py-0 my-0 cros-button-input" aria-label="Search" data-concern-id="178" value=0 min="0" max=1 readonly>
+                                <button type="button" class="btn btn-sm btn-number text-center form-control p-0 m-0 border-0 rounded-3 cros-button" data-type="plus" aria-label="Name" data-field="concern-178">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-plus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row concern-row d-flex align-items-center mx-0" data-concern-id="179">
+                    <div class="col-9 px-1 cros-padding">
+                        <span data-bs-toggle="tooltip" data-bs-placement="top">Umschreibung ausl&#228;ndischer FS</span>
+                            <a class="infolink btn-sm cros-info-btn ms-2" href="https://www.landkreis-ludwigsburg.de/de/verkehr-sicherheit-ordnung/auto-kfz/fahrerlaubnisbehoerde/ersterteilungerweiterung/" onclick="window.open(this.href); return false;" data-bs-custom-class="custom-tooltip" data-bs-toggle="tooltip" title="Hier klicken für weitere Informationen zu dem Anliegen" data-bs-placement="right">Info</a>
+                    </div>
+                    <div class="col-3 py-1 px-0">
+                        <div class="float-end">
+                            <div class="input-group cros-input-width mb-1 mx-0">
+                                <button type="button" class="btn btn-sm btn-number p-0 my-0 border-0 rounded-3 cros-button" data-type="minus" aria-label="Name" data-field="concern-179">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-minus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <input type="text" id="concern-179" name="concern-179" class="input-number border-0 py-0 my-0 cros-button-input" aria-label="Search" data-concern-id="179" value=0 min="0" max=1 readonly>
+                                <button type="button" class="btn btn-sm btn-number text-center form-control p-0 m-0 border-0 rounded-3 cros-button" data-type="plus" aria-label="Name" data-field="concern-179">
+                                    <span>
+                                        <svg class="bi" width="2.5em" height="2.5em" fill="#027ed1">
+                                            <use xlink:href="/Content/icons/bootstrap-icons-1.8.1/bootstrap-icons.svg#file-plus" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                </div>
+            </div>
+            <br />
+            <div class="float-end mb-3">
+                <a class="btn btn-primary btn-sm cros-custom-btn cros-aras-blau" href="/319833962">Zur&#252;ck</a>
+                <a class="btn btn-success cros-custom-btn btn-sm btn-next" href="/319833962/Appointment/SelectLocation">Standort ausw&#228;hlen</a>
+            </div>
+</form>
+    </div>
+</div>
+    </div>
+        <footer>
+            
+        </footer>
+    <script type="text/javascript">
+        AddAntiForgeryToken = function (data) {
+            data.__RequestVerificationToken = $('#__AntiForgeryForm input[name=__RequestVerificationToken]').val();
+            return data;
+        }
+    </script>
+    
+
+
+<script type="text/javascript">
+    $( document ).ready( function() {
+
+        const isCrossingBrowser = 'False';
+        const oneMinute = 60000;
+        const self = this;
+
+        self.timerId = 0;
+
+        function replaceLocation()  {
+            window.location = 'http://localhost:11111/markenausgabe';
+        };
+
+
+        function resetTimer() {
+            if ( isCrossingBrowser === 'True' ) {
+                clearTimeout( self.timerId );
+                self.timerId = setTimeout( replaceLocation, oneMinute );
+            }
+        }
+
+
+        $( '#category-view' ).on( 'click', '.btn-number', function( e ) {
+            fieldName = $( this ).attr( 'data-field' );
+            type = $( this ).attr( 'data-type' );
+
+            var input = $( "input[name='" + fieldName + "']" );
+            var currentVal = parseInt( input.val() );
+
+            if ( !isNaN( currentVal ) ) {
+                $( ".btn-number" ).removeAttr( 'disabled' )
+
+                if ( type == 'minus' ) {
+
+                    if ( currentVal > input.attr( 'min' ) ) {
+                        input.val( currentVal - 1 ).change();
+                    }
+
+                } else if ( type == 'plus' ) {
+
+                    if ( currentVal < input.attr( 'max' ) ) {
+                        input.val( currentVal + 1 ).change();
+                    }
+
+                }
+            } else {
+                input.val( 0 );
+            }
+
+            resetTimer();
+        } );
+
+
+        $( '#category-view' ).on( '.focusin', '.input-number', function() {
+            $( this ).data( 'oldValue', $( this ).val() );
+        } );
+
+
+        $( '#category-view' ).on( 'change', '.input-number', function() {
+            var minValue = parseInt( $( this ).attr( 'min' ) );
+            var maxValue = parseInt( $( this ).attr( 'max' ) );
+
+            currentValue = parseInt( $( this ).val() );
+
+            name = $( this ).attr( 'name' );
+
+            if ( currentValue >= minValue ) {
+                $( ".btn-number[data-type='minus'][data-field='" + name + "']" ).removeAttr( 'disabled' )
+            } else {
+                $( this ).val( $( this ).data( 'oldValue' ) );
+            }
+
+            if ( currentValue <= maxValue ) {
+                $( ".btn-number[data-type='plus'][data-field='" + name + "']" ).removeAttr( 'disabled' )
+            } else {
+                $( this ).val( $( this ).data( 'oldValue' ) );
+            }
+
+            var concernID = this.dataset.concernId;
+            var count = parseInt( $( this ).val() );
+
+           if ( !( isNaN( count ) ) ) {
+                $.ajax( {
+                    url: '/319833962/Appointment/ChangeSelection',
+                    method: 'POST',
+                    cache: false,
+                    data: { concernID: concernID, count: count },
+                    headers: { '__RequestVerificationToken': $( this ).closest( 'form' ).find( 'input[name="__RequestVerificationToken"]' ).val() },
+                } ).done( function( result ) {
+                    var items = $( ".concern-row" );
+
+                    $.each( items, function( index, item ) {
+                        var $item = $( item );
+                        var id = $item.data( "concernId" );
+
+                        var numEditor = $item.find( ".input-number" );
+                        var count = parseInt( numEditor.val() );
+
+                        var minValue = parseInt( numEditor.attr( 'min' ) );
+                        var maxValue = parseInt( numEditor.attr( 'max' ) );
+
+                        if ( count === minValue )
+                            $item.find( ".btn-number[data-type='minus']" ).prop( 'disabled', true );
+
+                        if ( count === maxValue )
+                            $item.find( ".btn-number[data-type='plus']" ).prop( 'disabled', true );
+
+                        $item.removeClass( "concernselected concerndisabled" );
+
+                        var selected = result.selectedConcernIDs.indexOf( id ) >= 0;
+
+                        if ( selected ) {
+                            $item.addClass( "concernselected" );
+                        }
+
+                        var disabled = result.disabledConcernIDs.indexOf( id ) >= 0;
+
+                        if ( disabled ) {
+                            $item.addClass( "concerndisabled" );
+
+                            var buttons = $item.find( ".btn-number" );
+                            console.log( "buttons: ", buttons );
+                            buttons.prop( "disabled", true );
+                        }
+                    } );
+
+                    resetTimer();
+                } );
+            }
+        } );
+
+
+        $( '#category-view' ).on( 'keydown', '.input-number', function( e ) {
+            // Allow: backspace, delete, tab, escape, enter and .
+            if ( $.inArray( e.keyCode, [46, 8, 9, 27, 13, 190] ) !== -1 ||
+                // Allow: Ctrl+A
+                ( e.keyCode == 65 && e.ctrlKey === true ) ||
+                // Allow: home, end, left, right
+                ( e.keyCode >= 35 && e.keyCode <= 39 ) ) {
+                // var it happen, don't do anything
+                return;
+            }
+            // Ensure that it is a number and stop the keypress
+            if ( ( e.shiftKey || ( e.keyCode < 48 || e.keyCode > 57 ) ) && ( e.keyCode < 96 || e.keyCode > 105 ) ) {
+                e.preventDefault();
+            }
+
+            resetTimer();
+        } );
+
+        resetTimer();
+    } );
+</script>
+
+
+      <script type="text/javascript">
+        $(document).ready(function () {
+
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl, {
+                'customClass': 'custom-tooltip',
+                 })
+            })
+        });
+        $( function() {
+            var supportedLanguageIDs = [1];
+
+            if ( supportedLanguageIDs.length == 1 )  // nur DefaultLanguage (deutsch) vorhanden => keine Sprachauswahl
+                return;
+
+            var languageId = 1;
+            sessionStorage.setItem( "CROSSING.selectedLanguageId", languageId );
+
+            $( "input[name='country-flags'][value=" + languageId + "]" ).prop( "checked", true );
+
+            $( '#language-selector' ).on( 'change', function( e ) {
+                var selected_value = $( "input[name='country-flags']:checked" ).val();
+
+                sessionStorage.setItem( "CROSSING.selectedLanguageId", selected_value );
+
+                window.location = '/319833962/Appointment/SelectConcern' + '?languageID=' + selected_value;
+            } );
+        } )
+            </script>
+        
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="de-de"><head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Standort Wählen</title>
+    <base href="/">
+    <link rel="icon" type="image/vnd.microsoft.icon" href="/favicon.ico">
+
+    <link href="/Content/css?v=1ylePMhV2aGqDjlgW8mGsVkDcjcOFyVnjmU-ia1OJpU1" rel="stylesheet">
+
+    <script src="/bundles/modernizr?v="></script>
+
+    <script src="/bundles/jquery?v=G3OWH8W1R-JG2wTz2H4EqgXCehmA2oDbeWRMzSM18Xc1"></script>
+
+    <script src="/bundles/bootstrap?v=WLkd5lQBiigEa_vDQA1h9zTvL7c-0gllB68ZBYPJ7tw1"></script>
+
+
+        <link rel="stylesheet" type="text/css" href="/Projects/0319/style.css" media="screen">
+    
+</head>
+<body>
+        <style>
+            .kioskvisible {
+                display: none;
+            }
+
+            .kioskinvisible {
+            }
+        </style>
+                <header>
+            <div class="row mt-3 mx-0">
+    <div class="col-lg-12">
+		<div class="text-center">
+			<img src="/Projects/0319/top.jpg" class="img-fluid">
+		</div>		
+        <h2 class="text-center mt-4">Terminvereinbarung für den Landkreis Ludwigsburg</h2>
+     </div>
+</div>
+
+
+        </header>
+    <div class="container-xl body-content">
+        <form action="#" class="hidden" id="__AntiForgeryForm" method="post"><input name="__RequestVerificationToken" type="hidden" value="z5DeH6nwGzNPM_d8TpvIthCynYCesQ3EAo74BQNTrqNqdpUePRaiJA7dUYoBWwNZX62j-BOZ3Y8F2g1uheuSJNVmTO8poQT7bXWehrYmShs1"></form>
+        
+
+
+<div class="row mt-3">
+    <div class="offset-xxl-2 col-xxl-8 offset-xl-1 col-xl-10 offset-lg-0 col-lg-12">
+        
+
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb cros-breadcrumb">
+                    <li class="breadcrumb-item"><a href="/319833962">Start</a></li>
+                    <li class="breadcrumb-item"><a href="/319833962">Anliegen</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Standort</li>
+        </ol>
+    <hr class="cros-hr">
+    </nav>
+
+		<p>Bitte beachten Sie, dass in unserer Außenstelle in Gerlingen keine Barzahlung möglich ist. Die Zahlung der Gebühren kann mit EC- oder Kreditkarte erfolgen.</p>
+<form action="/319833962/Appointment/SelectLocation" class="form-horizontal" method="post" role="form"><input name="__RequestVerificationToken" type="hidden" value="lCpbZtTMgyRhU-1WmizFAWcDQ5UgaTii7ZAqJISLvntJvmx_l87QHEWlZsAf0Llv7tvMb5SoC-aTz7nvr3irf6Y9xmDEgZt9hEU4RDwVr0Q1">            <div class="row cros-row">
+                <label class="col-md-3 col-form-label cros-col" for="Standort">Standort</label>
+                <div class="col-md-9">
+<select class="form-select" id="customerID" name="customerID" selected="selected"><option disabled="disabled" selected="selected" value="0">Bitte wählen Sie einen Standort</option>
+<option value="319">KFZ-Zulassung Ludwigsburg</option>
+<option value="320">KFZ-Zulassung/Führerscheinstelle Besigheim</option>
+<option value="321">KFZ-Zulassung/Führerscheinstelle Vaihingen</option>
+<option value="322">KFZ-Zulassung Gerlingen</option>
+</select>
+                </div>
+            </div>
+            <br>
+            <div class="float-end">
+                <a class="btn btn-primary btn-sm cros-aras-blau" href="/319833962/Appointment/SelectConcern">Zurück</a>
+                    <input id="submitButton" type="submit" class="btn btn-success btn-sm" value="Weiter zur Datumsauswahl" disabled="disabled">
+            </div>
+</form>
+        <script type="text/javascript">
+    const isCrossingBrowser = 'False';
+    const oneMinute = 60000;
+
+    if ( isCrossingBrowser === 'True' ) {
+        window.onload = setTimeout( function() {
+            window.location = 'http://localhost:11111/markenausgabe';
+        }, oneMinute );
+    }
+        </script>
+	</div>
+</div>
+<script type="text/javascript">
+        $(document).ready(function () {
+            $('#submitButton').attr("disabled", true);
+            $('#customerID').change(function () {
+                $('#submitButton').removeAttr("disabled");
+            })
+        });
+</script>
+
+
+    </div>
+        <footer>
+            
+        </footer>
+    <script type="text/javascript">
+        AddAntiForgeryToken = function (data) {
+            data.__RequestVerificationToken = $('#__AntiForgeryForm input[name=__RequestVerificationToken]').val();
+            return data;
+        }
+    </script>
+    
+
+
+</body></html>
