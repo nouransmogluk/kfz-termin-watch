@@ -1,5 +1,5 @@
 {
-  "start": "https://termine.crossing.de/319833962/Appointment/SelectDateAndTime",
+  "start": "https://termine.crossing.de/319833962/Appointment/Index/1",
   "offices": ["Besigheim", "Ludwigsburg", "Gerlingen"],
   "steps": [
     {"button": "(Ablehnen|Nur notwendige|Nur erforderliche|Notwendige)", "optional": true},
