@@ -56,6 +56,10 @@ def run_office(p, office):
     dump(page, f"{office}_00_start")
     for i, step in enumerate(CFG["steps"], 1):
         try:
+            if "select" in step:
+                page.select_option(step["select"], CFG["ids"][office])
+                log.append({"office": office, "step": i, "spec": step, "selected": CFG["ids"][office]})
+                continue
             if "css" in step:
                 loc = page.locator(step["css"].replace("{office}", office))
             elif "text" in step:
