@@ -30,7 +30,7 @@ UA = ("Mozilla/5.0 (Linux; Android 15; Pixel 8 Pro) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36")
 TARGETS = sorted(date.fromisoformat(d) for d in CFG["target_dates"])
 WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
-EARLIEST = CFG.get("earliest_time", "00:00")  # only slots at or after this time count
+EARLIEST = CFG.get("earliest_times", {})  # per date: only slots at/after this time count
 PREFIX = "Frei:"
 PROBLEM_TITLE = "Watcher problem"
 BOT = "github-actions[bot]"
@@ -238,7 +238,8 @@ def cycle(offices):
             days = []
             for d in free_targets(html, now.date()):
                 times = o.free_times(d, html)
-                late = None if times is None else [t for t in times if t.zfill(5) >= EARLIEST]
+                start = EARLIEST.get(d.isoformat(), "00:00")
+                late = None if times is None else [t for t in times if t.zfill(5) >= start]
                 if late is None or late:  # alert if afternoon slots exist (or times unreadable)
                     days.append(d)
                     found[f"{PREFIX} {o.name} {fmt(d)}"] = (o, d, html, late)
