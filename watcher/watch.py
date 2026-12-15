@@ -34,6 +34,7 @@ PREFIX = "Frei:"
 PROBLEM_TITLE = "Watcher problem"
 BOT = "github-actions[bot]"
 GH_TOKEN = os.environ.get("GITHUB_TOKEN", "")
+ALERT_EMAIL = os.environ.get("ALERT_EMAIL", "").strip()  # GitHub secret, never printed
 REPO = os.environ.get("REPO", "")
 FAIL_LIMIT = 8  # consecutive failed checks of one office before opening a problem issue
 
@@ -128,6 +129,29 @@ class Office:
             return None
 
 
+# ---------------------------------------------------------------- email (FormSubmit)
+def send_email(subject, text):
+    """Emails ALERT_EMAIL via formsubmit.co (no account needed; the first send asks
+    the recipient to tap "Activate" once). Returns True if FormSubmit accepted it."""
+    if not ALERT_EMAIL:
+        return False
+    req = urllib.request.Request(
+        "https://formsubmit.co/ajax/" + urllib.parse.quote(ALERT_EMAIL), method="POST",
+        data=json.dumps({"_subject": subject, "message": text, "_template": "box",
+                         "_captcha": "false"}).encode(),
+        headers={"Content-Type": "application/json", "Accept": "application/json", "User-Agent": UA,
+                 "Origin": "https://github.com", "Referer": f"https://github.com/{REPO}"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            res = json.loads(r.read() or b"{}")
+    except Exception as e:
+        print(f"  (email not sent: {type(e).__name__})", flush=True)
+        return False
+    ok = str(res.get("success")).lower() == "true"
+    print(f"  email {'sent' if ok else 'NOT sent'}: {subject} ({res.get('message', '')[:160]})", flush=True)
+    return ok
+
+
 # ---------------------------------------------------------------- GitHub issues
 def gh(method, path, payload=None):
     req = urllib.request.Request(
@@ -156,20 +180,24 @@ def close_issue(issue, comment):
     print(f"  -> closed issue #{issue['number']}: {issue['title']}", flush=True)
 
 
-def alert_body(office, d, times, now):
-    who = f"@{CFG['notify_user']}"
+def alert_text(office, d, times, now):
     if times:
         slots = ", ".join(times)
     elif times == []:
         slots = "none listed any more (may already be gone)"
     else:
         slots = "couldn't read them, check the site"
-    return (f"{who} **Free slot: {office}, {fmt(d)}{d.year}**\n\n"
+    return (f"Free slot: {office}, {fmt(d)}{d.year}\n\n"
             f"Free times (as of {now:%H:%M}): {slots}\n\n"
             f"Book now: {BOOK_URL}\n"
-            f"→ tap **+** at *Abgabe der Zulassungsunterlagen (auch Ummeldung)* → **Standort auswählen** "
-            f"→ **{office}** → **Weiter zur Datumsauswahl** → {d:%d.%m.}\n\n"
-            f"This issue closes itself when the day is fully booked again.")
+            f"Tap + at 'Abgabe der Zulassungsunterlagen (auch Ummeldung)' -> 'Standort auswählen' "
+            f"-> {office} -> 'Weiter zur Datumsauswahl' -> {d:%d.%m.}\n\n"
+            f"You'll get a second email if the day is fully booked again.")
+
+
+def notify(subject, text):
+    """Email first; if that fails, @mention the owner in the issue so GitHub emails them."""
+    return "" if send_email(subject, text) else f"@{CFG['notify_user']} "
 
 
 def sync_issues(offices, found, now):
@@ -180,17 +208,20 @@ def sync_issues(offices, found, now):
     by_name = {o.name: o for o in offices}
     for title, (o, d, html) in found.items():
         if title not in issues:
-            create_issue(title, alert_body(o.name, d, o.free_times(d, html), now))
+            text = alert_text(o.name, d, o.free_times(d, html), now)
+            create_issue(title, notify(title, text) + text)
     for title, issue in issues.items():
         if title.startswith(PREFIX) and title not in found:
             office = by_name.get(title.split()[1])
             if office and office.ok_this_cycle:  # never close because of a failed check
-                close_issue(issue, f"Booked out again (checked {now:%d.%m. %H:%M}).")
+                msg = f"Booked out again (checked {now:%d.%m. %H:%M})."
+                send_email("Weg: " + title[len(PREFIX):].strip(), msg)
+                close_issue(issue, msg)
     broken = [o for o in offices if o.fails >= FAIL_LIMIT]
     if broken and PROBLEM_TITLE not in issues:
         details = "\n".join(f"- {o.name}: {o.last_error}" for o in broken)
-        create_issue(PROBLEM_TITLE, f"@{CFG['notify_user']} The watcher can't read the calendar "
-                                    f"right now; it keeps retrying.\n\n{details}")
+        text = f"The Kfz watcher can't read the calendar right now; it keeps retrying.\n\n{details}"
+        create_issue(PROBLEM_TITLE, notify("Kfz watcher problem", text) + text)
     elif not broken and PROBLEM_TITLE in issues and all(o.ok_this_cycle for o in offices):
         close_issue(issues[PROBLEM_TITLE], "Working again.")
 
@@ -239,9 +270,11 @@ def main():
     if finished(datetime.now(BERLIN).date()):
         return
     if os.environ.get("TEST_ALERT") == "true":
-        create_issue("Test: alerts work",
-                     f"@{CFG['notify_user']} If this reached your inbox, slot alerts will too. "
-                     f"You can close this issue.")
+        if not ALERT_EMAIL:
+            print("TEST: no ALERT_EMAIL secret set - alerts fall back to GitHub @mentions", flush=True)
+        send_email("Kfz watcher: test alert",
+                   "If you can read this, slot alerts for Ludwigsburg, Besigheim and Gerlingen "
+                   "will reach this inbox.")
     offices = [Office(n, c) for n, c in CFG["offices"].items()]
     run_until = time.time() + float(os.environ.get("RUN_MINUTES") or 0) * 60
     while True:

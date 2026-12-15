@@ -29,6 +29,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
           RUN_MINUTES: '55'
           TEST_ALERT: ${{ inputs.test == true && 'true' || 'false' }}
       - name: Hand over to the next run

@@ -5,9 +5,11 @@ Watches the Landkreis Ludwigsburg Kfz-Zulassung booking calendar
 and Gerlingen, every ~2 minutes, for the dates in
 [`watcher/config.json`](watcher/config.json).
 
-When one of those dates has a free slot, the watcher opens an issue that
-@mentions the owner, so GitHub sends an email. The issue closes itself when
-the day is booked out again.
+When one of those dates has a free slot, the watcher emails the address in
+the `ALERT_EMAIL` repository secret (sent through formsubmit.co) and opens an
+issue as a record. If the email can't be sent, the issue @mentions the owner
+instead, so GitHub emails them. The issue closes itself when the day is booked
+out again.
 
 - **Change dates or offices:** edit `watcher/config.json` on GitHub.
 - **Stop it:** Actions tab → *watch* → ⋯ → *Disable workflow*. It also

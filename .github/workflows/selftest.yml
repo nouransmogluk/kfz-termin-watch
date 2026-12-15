@@ -1,6 +1,9 @@
 name: selftest
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['watcher/selftest.trigger']
 permissions:
   contents: read
   issues: write
@@ -15,5 +18,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
           RUN_MINUTES: '0'
           TEST_ALERT: 'true'
