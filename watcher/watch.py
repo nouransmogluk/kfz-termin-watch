@@ -1,0 +1,255 @@
+"""
+Kfz-Termin watcher for the Landkreis Ludwigsburg booking site (termine.crossing.de).
+
+For each office it walks the booking flow once (service "Abgabe der
+Zulassungsunterlagen" -> office -> calendar), then re-reads the calendar every
+~2 minutes. The calendar page lists booked-out days in `disabledDates`; any
+target date that is bookable and not in that list has a free slot.
+
+When a target date frees up it opens a GitHub issue that @mentions you, so
+GitHub emails you. When the day is booked out again the issue is closed.
+Only Python's standard library is used.
+"""
+import http.cookiejar
+import json
+import os
+import random
+import re
+import time
+import urllib.parse
+import urllib.request
+from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CFG = json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
+BASE = "https://termine.crossing.de/319833962"
+BOOK_URL = BASE + "/Appointment/Index/1"
+BERLIN = ZoneInfo("Europe/Berlin")
+UA = ("Mozilla/5.0 (Linux; Android 15; Pixel 8 Pro) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36")
+TARGETS = sorted(date.fromisoformat(d) for d in CFG["target_dates"])
+WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
+PREFIX = "Frei:"
+PROBLEM_TITLE = "Watcher problem"
+BOT = "github-actions[bot]"
+GH_TOKEN = os.environ.get("GITHUB_TOKEN", "")
+REPO = os.environ.get("REPO", "")
+FAIL_LIMIT = 8  # consecutive failed checks of one office before opening a problem issue
+
+
+def fmt(d):
+    return f"{WEEKDAYS[d.weekday()]} {d:%d.%m.}"
+
+
+def token_after(html, marker):
+    """Anti-forgery token of the first hidden token input after `marker`."""
+    i = html.find(marker)
+    m = re.search(r'<input[^>]*name="__RequestVerificationToken"[^>]*value="([^"]+)"', html[max(i, 0):])
+    if not m:
+        raise RuntimeError(f"no anti-forgery token after {marker!r}")
+    return m.group(1)
+
+
+def parse_calendar(html):
+    """Returns (set of booked-out dates, last bookable date)."""
+    arr = re.search(r"disabledDates\s*=\s*new Array\((.*?)\)\s*;", html, re.S)
+    mx = re.search(r"maxDate\s*=\s*(\d+)", html)
+    if not arr or not mx:
+        raise RuntimeError("calendar data not found on page")
+    disabled = {datetime.fromtimestamp(int(x) / 1000, BERLIN).date()
+                for x in re.findall(r"new Date\((\d+)\)", arr.group(1))}
+    return disabled, datetime.fromtimestamp(int(mx.group(1)) / 1000, BERLIN).date()
+
+
+def free_targets(html, today):
+    disabled, last = parse_calendar(html)
+    return [d for d in TARGETS if today <= d <= last and d.weekday() < 5 and d not in disabled]
+
+
+def parse_times(html):
+    return [t for tag, t in re.findall(r'(<button[^>]*name="time"[^>]*>)\s*(\d{1,2}:\d{2})\s*</button>', html)
+            if "disabled" not in tag]
+
+
+class Office:
+    def __init__(self, name, cid):
+        self.name, self.cid = name, str(cid)
+        self.jar = http.cookiejar.CookieJar()
+        self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.jar))
+        self.ready = False
+        self.fails = 0
+        self.last_error = ""
+        self.ok_this_cycle = False
+
+    def req(self, path, data=None, headers=None):
+        body = urllib.parse.urlencode(data).encode() if data is not None else None
+        h = {"User-Agent": UA, "Accept-Language": "de-DE,de;q=0.9"}
+        h.update(headers or {})
+        with self.opener.open(urllib.request.Request(BASE + path, data=body, headers=h), timeout=30) as r:
+            return r.geturl(), r.read().decode("utf-8", "replace")
+
+    def start(self):
+        """Walk the booking flow: service -> office -> calendar."""
+        self.jar.clear()
+        _, html = self.req("/Appointment/Index/1")
+        tok = token_after(html, 'id="form-add-concern-items"')
+        _, res = self.req("/Appointment/ChangeSelection", {"concernID": CFG["concern_id"], "count": 1},
+                          {"__RequestVerificationToken": tok, "X-Requested-With": "XMLHttpRequest"})
+        if CFG["concern_id"] not in json.loads(res).get("selectedConcernIDs", []):
+            raise RuntimeError("service selection was not accepted")
+        _, html = self.req("/Appointment/SelectLocation")
+        tok = token_after(html, 'action="/319833962/Appointment/SelectLocation"')
+        url, html = self.req("/Appointment/SelectLocation",
+                             {"customerID": self.cid, "__RequestVerificationToken": tok})
+        if "disabledDates" not in html:
+            raise RuntimeError(f"no calendar after choosing the office (landed on {url})")
+        self.ready = True
+        return html
+
+    def calendar(self):
+        if self.ready:
+            _, html = self.req("/Appointment/SelectDateAndTime")
+            if "disabledDates" in html:
+                return html
+        return self.start()  # first run, or the session expired
+
+    def free_times(self, d, calendar_html):
+        """Free time slots on day d (best effort, for the alert text)."""
+        try:
+            iso = datetime(d.year, d.month, d.day, tzinfo=BERLIN).astimezone(timezone.utc)
+            _, html = self.req("/Appointment/SetDate",
+                               {"date": iso.strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+                                "__RequestVerificationToken": token_after(calendar_html, 'id="__AntiForgeryForm"')},
+                               {"X-Requested-With": "XMLHttpRequest"})
+            return parse_times(html)
+        except Exception as e:
+            print(f"  (could not read times for {self.name} {d}: {e})", flush=True)
+            return None
+
+
+# ---------------------------------------------------------------- GitHub issues
+def gh(method, path, payload=None):
+    req = urllib.request.Request(
+        "https://api.github.com" + path, method=method,
+        data=json.dumps(payload).encode() if payload is not None else None,
+        headers={"Authorization": f"Bearer {GH_TOKEN}", "Accept": "application/vnd.github+json",
+                 "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "kfz-termin-watch"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        raw = r.read()
+        return json.loads(raw) if raw else None
+
+
+def open_bot_issues():
+    items = gh("GET", f"/repos/{REPO}/issues?state=open&per_page=100") or []
+    return {i["title"]: i for i in items if "pull_request" not in i and i["user"]["login"] == BOT}
+
+
+def create_issue(title, body):
+    i = gh("POST", f"/repos/{REPO}/issues", {"title": title, "body": body})
+    print(f"  -> opened issue #{i['number']}: {title}", flush=True)
+
+
+def close_issue(issue, comment):
+    gh("POST", f"/repos/{REPO}/issues/{issue['number']}/comments", {"body": comment})
+    gh("PATCH", f"/repos/{REPO}/issues/{issue['number']}", {"state": "closed"})
+    print(f"  -> closed issue #{issue['number']}: {issue['title']}", flush=True)
+
+
+def alert_body(office, d, times, now):
+    who = f"@{CFG['notify_user']}"
+    if times:
+        slots = ", ".join(times)
+    elif times == []:
+        slots = "none listed any more (may already be gone)"
+    else:
+        slots = "couldn't read them, check the site"
+    return (f"{who} **Free slot: {office}, {fmt(d)}{d.year}**\n\n"
+            f"Free times (as of {now:%H:%M}): {slots}\n\n"
+            f"Book now: {BOOK_URL}\n"
+            f"→ tap **+** at *Abgabe der Zulassungsunterlagen (auch Ummeldung)* → **Standort auswählen** "
+            f"→ **{office}** → **Weiter zur Datumsauswahl** → {d:%d.%m.}\n\n"
+            f"This issue closes itself when the day is fully booked again.")
+
+
+def sync_issues(offices, found, now):
+    if not (GH_TOKEN and REPO):
+        print("  (no GitHub token: not opening issues)", flush=True)
+        return
+    issues = open_bot_issues()
+    by_name = {o.name: o for o in offices}
+    for title, (o, d, html) in found.items():
+        if title not in issues:
+            create_issue(title, alert_body(o.name, d, o.free_times(d, html), now))
+    for title, issue in issues.items():
+        if title.startswith(PREFIX) and title not in found:
+            office = by_name.get(title.split()[1])
+            if office and office.ok_this_cycle:  # never close because of a failed check
+                close_issue(issue, f"Booked out again (checked {now:%d.%m. %H:%M}).")
+    broken = [o for o in offices if o.fails >= FAIL_LIMIT]
+    if broken and PROBLEM_TITLE not in issues:
+        details = "\n".join(f"- {o.name}: {o.last_error}" for o in broken)
+        create_issue(PROBLEM_TITLE, f"@{CFG['notify_user']} The watcher can't read the calendar "
+                                    f"right now; it keeps retrying.\n\n{details}")
+    elif not broken and PROBLEM_TITLE in issues and all(o.ok_this_cycle for o in offices):
+        close_issue(issues[PROBLEM_TITLE], "Working again.")
+
+
+# ---------------------------------------------------------------- main loop
+def cycle(offices):
+    now = datetime.now(BERLIN)
+    found, status = {}, []
+    for o in offices:
+        o.ok_this_cycle = False
+        try:
+            html = o.calendar()
+            days = free_targets(html, now.date())
+            for d in days:
+                found[f"{PREFIX} {o.name} {fmt(d)}"] = (o, d, html)
+            o.fails, o.ok_this_cycle = 0, True
+            status.append(f"{o.name}: " + ("FREE " + ", ".join(fmt(d) for d in days) if days else "full"))
+        except Exception as e:
+            o.fails += 1
+            o.ready = False
+            o.last_error = f"{type(e).__name__}: {e}"[:300]
+            status.append(f"{o.name}: error #{o.fails} ({o.last_error[:100]})")
+        time.sleep(random.uniform(1, 3))
+    print(f"[{now:%d.%m. %H:%M:%S}] " + " | ".join(status), flush=True)
+    try:
+        sync_issues(offices, found, now)
+    except Exception as e:
+        print(f"  (GitHub API error: {e})", flush=True)
+
+
+def finished(today):
+    """After the last target date: switch the workflow off and stop the run chain."""
+    if today <= TARGETS[-1]:
+        return False
+    print("All target dates have passed - switching the watcher off.", flush=True)
+    open(os.path.join(HERE, ".done"), "w").close()
+    if GH_TOKEN and REPO:
+        try:
+            gh("PUT", f"/repos/{REPO}/actions/workflows/watch.yml/disable")
+        except Exception as e:
+            print(f"  (could not disable workflow: {e})", flush=True)
+    return True
+
+
+def main():
+    if finished(datetime.now(BERLIN).date()):
+        return
+    if os.environ.get("TEST_ALERT") == "true":
+        create_issue("Test: alerts work",
+                     f"@{CFG['notify_user']} If this reached your inbox, slot alerts will too. "
+                     f"You can close this issue.")
+    offices = [Office(n, c) for n, c in CFG["offices"].items()]
+    run_until = time.time() + float(os.environ.get("RUN_MINUTES") or 0) * 60
+    while True:
+        cycle(offices)
+        if time.time() > run_until:
+            break
+        time.sleep(max(30, CFG["interval_seconds"] + random.uniform(-20, 20)))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,38 @@
+name: watch
+on:
+  schedule:
+    - cron: '7,37 * * * *'   # backup: restarts the chain if it ever breaks
+  workflow_dispatch:
+    inputs:
+      test:
+        description: Send a test alert first
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ['watcher/**', '.github/workflows/watch.yml']
+permissions:
+  contents: read
+  issues: write
+  actions: write
+concurrency:
+  group: watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the calendars every ~2 minutes for 55 minutes
+        run: python3 watcher/watch.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_MINUTES: '55'
+          TEST_ALERT: ${{ inputs.test == true && 'true' || 'false' }}
+      - name: Hand over to the next run
+        if: success() && hashFiles('watcher/.done') == ''
+        run: gh workflow run watch.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
