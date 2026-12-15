@@ -30,6 +30,7 @@ UA = ("Mozilla/5.0 (Linux; Android 15; Pixel 8 Pro) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36")
 TARGETS = sorted(date.fromisoformat(d) for d in CFG["target_dates"])
 WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
+EARLIEST = CFG.get("earliest_time", "00:00")  # only slots at or after this time count
 PREFIX = "Frei:"
 PROBLEM_TITLE = "Watcher problem"
 BOT = "github-actions[bot]"
@@ -192,7 +193,7 @@ def alert_text(office, d, times, now):
             f"Book now: {BOOK_URL}\n"
             f"Tap + at 'Abgabe der Zulassungsunterlagen (auch Ummeldung)' -> 'Standort auswählen' "
             f"-> {office} -> 'Weiter zur Datumsauswahl' -> {d:%d.%m.}\n\n"
-            f"You'll get a second email if the day is fully booked again.")
+            f"You'll get a second email once it's gone again.")
 
 
 def notify(subject, text):
@@ -206,15 +207,15 @@ def sync_issues(offices, found, now):
         return
     issues = open_bot_issues()
     by_name = {o.name: o for o in offices}
-    for title, (o, d, html) in found.items():
+    for title, (o, d, html, times) in found.items():
         if title not in issues:
-            text = alert_text(o.name, d, o.free_times(d, html), now)
+            text = alert_text(o.name, d, times, now)
             create_issue(title, notify(title, text) + text)
     for title, issue in issues.items():
         if title.startswith(PREFIX) and title not in found:
             office = by_name.get(title.split()[1])
             if office and office.ok_this_cycle:  # never close because of a failed check
-                msg = f"Booked out again (checked {now:%d.%m. %H:%M})."
+                msg = f"Gone again (checked {now:%d.%m. %H:%M})."
                 send_email("Weg: " + title[len(PREFIX):].strip(), msg)
                 close_issue(issue, msg)
     broken = [o for o in offices if o.fails >= FAIL_LIMIT]
@@ -234,9 +235,13 @@ def cycle(offices):
         o.ok_this_cycle = False
         try:
             html = o.calendar()
-            days = free_targets(html, now.date())
-            for d in days:
-                found[f"{PREFIX} {o.name} {fmt(d)}"] = (o, d, html)
+            days = []
+            for d in free_targets(html, now.date()):
+                times = o.free_times(d, html)
+                late = None if times is None else [t for t in times if t.zfill(5) >= EARLIEST]
+                if late is None or late:  # alert if afternoon slots exist (or times unreadable)
+                    days.append(d)
+                    found[f"{PREFIX} {o.name} {fmt(d)}"] = (o, d, html, late)
             o.fails, o.ok_this_cycle = 0, True
             status.append(f"{o.name}: " + ("FREE " + ", ".join(fmt(d) for d in days) if days else "full"))
         except Exception as e:
