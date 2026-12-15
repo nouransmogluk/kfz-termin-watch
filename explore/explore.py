@@ -56,7 +56,9 @@ def run_office(p, office):
     dump(page, f"{office}_00_start")
     for i, step in enumerate(CFG["steps"], 1):
         try:
-            if "text" in step:
+            if "css" in step:
+                loc = page.locator(step["css"].replace("{office}", office))
+            elif "text" in step:
                 target = step["text"].replace("{office}", office)
                 loc = page.get_by_text(target, exact=False)
             else:

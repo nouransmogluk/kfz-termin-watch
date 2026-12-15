@@ -1,11 +1,27 @@
 {
-  "start": "https://termine.crossing.de/319833962/Appointment/Index/1",
-  "offices": ["Besigheim", "Ludwigsburg", "Gerlingen"],
-  "steps": [
-    {"button": "(Ablehnen|Nur notwendige|Nur erforderliche|Notwendige)", "optional": true},
-    {"text": "Abgabe der Zulassungsunterlagen"},
-    {"button": "^\\s*(Weiter|weiter|Fortfahren|Next|Auswählen|Termin vereinbaren)", "optional": true},
-    {"text": "{office}"},
-    {"button": "^\\s*(Weiter|weiter|Fortfahren|Next|Auswählen)", "optional": true}
-  ]
+ "start": "https://termine.crossing.de/319833962/Appointment/Index/1",
+ "offices": [
+  "Besigheim",
+  "Ludwigsburg",
+  "Gerlingen"
+ ],
+ "steps": [
+  {
+   "css": "button.btn-number[data-type=plus][data-field=concern-129]"
+  },
+  {
+   "css": "a.btn-next"
+  },
+  {
+   "text": "{office}"
+  },
+  {
+   "css": "a.btn-next",
+   "optional": true
+  },
+  {
+   "button": "^\\s*(Weiter|weiter|Fortfahren|Termin|Auswählen)",
+   "optional": true
+  }
+ ]
 }
