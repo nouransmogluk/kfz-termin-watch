@@ -1,0 +1,11 @@
+{
+  "start": "https://termine.crossing.de/319833962/Appointment/SelectDateAndTime",
+  "offices": ["Besigheim", "Ludwigsburg", "Gerlingen"],
+  "steps": [
+    {"button": "(Ablehnen|Nur notwendige|Nur erforderliche|Notwendige)", "optional": true},
+    {"text": "Abgabe der Zulassungsunterlagen"},
+    {"button": "^\\s*(Weiter|weiter|Fortfahren|Next|Auswählen|Termin vereinbaren)", "optional": true},
+    {"text": "{office}"},
+    {"button": "^\\s*(Weiter|weiter|Fortfahren|Next|Auswählen)", "optional": true}
+  ]
+}
