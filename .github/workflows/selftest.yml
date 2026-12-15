@@ -1,0 +1,22 @@
+name: selftest
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/selftest.yml']
+permissions:
+  contents: read
+  issues: write
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: One check of every office + a test alert
+        run: python3 watcher/watch.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_MINUTES: '0'
+          TEST_ALERT: 'true'
