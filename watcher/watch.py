@@ -228,8 +228,17 @@ def sync_issues(offices, found, now):
 
 
 # ---------------------------------------------------------------- main loop
+def paused(now):
+    """True while before config pause_until (Berlin time); no requests to the site then."""
+    until = CFG.get("pause_until")
+    return bool(until) and now < datetime.fromisoformat(until).replace(tzinfo=BERLIN)
+
+
 def cycle(offices):
     now = datetime.now(BERLIN)
+    if paused(now):
+        print(f"[{now:%d.%m. %H:%M:%S}] paused until {CFG['pause_until']}", flush=True)
+        return
     found, status = {}, []
     for o in offices:
         o.ok_this_cycle = False

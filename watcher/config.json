@@ -14,5 +14,6 @@
   "notify_user": "nouransmogluk",
   "earliest_times": {
     "2026-12-21": "12:00"
-  }
+  },
+  "pause_until": "2026-12-16T07:30"
 }
