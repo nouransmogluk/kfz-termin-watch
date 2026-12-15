@@ -2,7 +2,7 @@
 
 Watches the Landkreis Ludwigsburg Kfz-Zulassung booking calendar
 (service "Abgabe der Zulassungsunterlagen") at Ludwigsburg, Besigheim,
-Gerlingen and Vaihingen, every ~2 minutes, for the dates in
+and Gerlingen, every ~2 minutes, for the dates in
 [`watcher/config.json`](watcher/config.json).
 
 When one of those dates has a free slot, the watcher opens an issue that
