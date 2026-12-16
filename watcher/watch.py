@@ -31,6 +31,7 @@ UA = ("Mozilla/5.0 (Linux; Android 15; Pixel 8 Pro) AppleWebKit/537.36 "
 TARGETS = sorted(date.fromisoformat(d) for d in CFG["target_dates"])
 WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 EARLIEST = CFG.get("earliest_times", {})  # per date: only slots at/after this time count
+LATEST = CFG.get("latest_times", {})      # per date: only slots before this time count
 PREFIX = "Frei:"
 PROBLEM_TITLE = "Watcher problem"
 BOT = "github-actions[bot]"
@@ -248,10 +249,11 @@ def cycle(offices):
             for d in free_targets(html, now.date()):
                 times = o.free_times(d, html)
                 start = EARLIEST.get(d.isoformat(), "00:00")
-                late = None if times is None else [t for t in times if t.zfill(5) >= start]
-                if late is None or late:  # alert if afternoon slots exist (or times unreadable)
+                end = LATEST.get(d.isoformat(), "24:00")
+                fitting = None if times is None else [t for t in times if start <= t.zfill(5) < end]
+                if fitting is None or fitting:  # alert if a slot fits the window (or times unreadable)
                     days.append(d)
-                    found[f"{PREFIX} {o.name} {fmt(d)}"] = (o, d, html, late)
+                    found[f"{PREFIX} {o.name} {fmt(d)}"] = (o, d, html, fitting)
             o.fails, o.ok_this_cycle = 0, True
             status.append(f"{o.name}: " + ("FREE " + ", ".join(fmt(d) for d in days) if days else "full"))
         except Exception as e:
