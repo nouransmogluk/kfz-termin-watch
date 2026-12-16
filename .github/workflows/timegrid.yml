@@ -1,0 +1,15 @@
+name: timegrid
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/timegrid.py', '.github/workflows/timegrid.yml']
+permissions:
+  contents: read
+jobs:
+  grid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 tools/timegrid.py
